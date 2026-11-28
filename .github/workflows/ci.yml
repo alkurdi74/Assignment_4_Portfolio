@@ -50,7 +50,9 @@ jobs:
           ADMIN_PASSWORD: Assignment4TestPassword!
       - name: Run Cypress end-to-end tests and record video
         working-directory: client
-        run: npx --yes cypress@13.17.0 run --browser electron
+        run: |
+          npx --yes cypress@13.17.0 install
+          npx --yes cypress@13.17.0 run --browser electron
         env:
           CYPRESS_ADMIN_EMAIL: admin@example.test
           CYPRESS_ADMIN_PASSWORD: Assignment4TestPassword!
